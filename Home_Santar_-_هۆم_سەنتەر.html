@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Santar | هۆم سەنتەر — کۆرس، کەلوپەل و پاڵەوانێتی بلیارد</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            felt: {
+              950: '#041410',
+              900: '#07221b',
+              800: '#0c3329',
+              700: '#134739',
+            },
+            gold: {
+              300: '#f3dc9b',
+              400: '#e2be62',
+              500: '#c99b37',
+              600: '#9e7420',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Arabic"', 'Inter', 'sans-serif'],
+            display: ['"Noto Naskh Arabic"', '"Noto Sans Arabic"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #041410;
+      color: #f4f7f5;
+      font-family: "Noto Sans Arabic", sans-serif;
+      overflow-x: hidden;
+    }
+    .felt-pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(201, 155, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(19, 71, 57, 0.65) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 8px);
+    }
+    .gold-border {
+      border-color: rgba(226, 190, 98, 0.28);
+    }
+    .glass-card {
+      background: linear-gradient(165deg, rgba(12, 51, 41, 0.72) 0%, rgba(7, 34, 27, 0.92) 100%);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="felt-pattern min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-felt-950/90 backdrop-blur-md border-b gold-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-felt-950 font-extrabold shadow-lg shadow-gold-500/20 group-hover:scale-105 transition">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="8.5" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3.5V9M12 15v5.5" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-lg sm:text-xl font-extrabold text-gold-300 tracking-wide">Home Santar</div>
+          <div class="text-xs text-emerald-200/80">هۆم سەنتەر • بلیارد و گەیمینگ</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-emerald-100/90">
+        <a href="#home" class="hover:text-gold-300 transition">سەرەکی</a>
+        <a href="#catalog" class="hover:text-gold-300 transition">کۆرس و بەرهەمەکان</a>
+        <a href="#tournaments" class="hover:text-gold-300 transition">پاڵەوانێتی</a>
+        <a href="#about" class="hover:text-gold-300 transition">دەربارەی ئێمە</a>
+        <a href="#contact" class="hover:text-gold-300 transition">پەیوەندی</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="headerCurrencyBtn" type="button" class="px-3 py-2.5 rounded-xl bg-felt-800 hover:bg-felt-700 border gold-border text-xs font-bold text-gold-300 transition cursor-pointer" title="گۆڕینی دراو">
+          <span id="headerCurrencyLabel">IQD</span>
+        </button>
+        <button id="openSettingsBtn" type="button" class="px-3 py-2.5 rounded-xl bg-felt-800 hover:bg-felt-700 border gold-border text-emerald-100 hover:text-gold-300 text-xs sm:text-sm font-semibold transition cursor-pointer" title="ڕێکخستنی واتسئاپ و FIB">
+          ڕێکخستن
+        </button>
+        <button id="openCartBtn" type="button" class="relative px-3.5 py-2.5 rounded-xl bg-felt-800 hover:bg-felt-700 border gold-border text-gold-300 text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+          <span>سەبەتە</span>
+          <span id="cartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-gold-400 text-felt-950 text-xs font-extrabold">0</span>
+        </button>
+        <a href="#catalog" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-felt-950 text-sm font-bold shadow-md shadow-gold-500/20 transition">
+          دەستپێبکە
+        </a>
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl bg-felt-800 border gold-border text-gold-300 cursor-pointer" aria-label="کردنەوەی مینیو">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t gold-border bg-felt-950/95 px-4 py-4 space-y-2 text-sm">
+      <a href="#home" class="block py-2 px-3 rounded-xl hover:bg-felt-800 text-emerald-100">سەرەکی</a>
+      <a href="#catalog" class="block py-2 px-3 rounded-xl hover:bg-felt-800 text-emerald-100">کۆرس و بەرهەمەکان</a>
+      <a href="#tournaments" class="block py-2 px-3 rounded-xl hover:bg-felt-800 text-emerald-100">پاڵەوانێتی</a>
+      <a href="#about" class="block py-2 px-3 rounded-xl hover:bg-felt-800 text-emerald-100">دەربارەی ئێمە</a>
+      <a href="#contact" class="block py-2 px-3 rounded-xl hover:bg-felt-800 text-emerald-100">پەیوەندی</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="home" class="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6 text-right">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-felt-800/90 border gold-border text-gold-300 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            پلاتفۆرمی ڕەسمی و یاسایی بلیارد و گەیمینگ • Home Santar
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            ئاستی بلیاردت بگەیەنە <span class="text-gold-400">لوتکە</span> بە ڕاهێنان و کەلوپەلی ڕەسەن
+          </h1>
+          <p class="text-emerald-100/85 text-base sm:text-lg leading-relaxed max-w-2xl">
+            لە <strong>هۆم سەنتەر</strong> کۆرسی پراکتیکی گۆشە و لێدان، پاکێجی کەلوپەلی بلیارد، و پاڵەوانێتیی ڕێکخراو بەردەستن — بە شێوەیەکی سەلامەت، یاسایی، و دوور لە هەر مەترسییەکی داخستنی هەژمار.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalog" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-300 hover:to-gold-400 text-felt-950 font-extrabold text-sm sm:text-base shadow-xl shadow-gold-500/20 transition">
+              بینینی کۆرس و بەرهەمەکان
+            </a>
+            <button type="button" onclick="openTournamentModal('پاڵەوانێتی هەفتانەی 8-Ball')" class="px-6 py-3.5 rounded-2xl bg-felt-800/90 hover:bg-felt-700 border gold-border text-gold-300 font-bold text-sm sm:text-base transition cursor-pointer">
+              ناونووسین لە پاڵەوانێتی
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl border gold-border p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex items-center justify-between border-b gold-border pb-4">
+              <div>
+                <p class="text-xs text-emerald-200/75">کۆمەڵگەی چالاک</p>
+                <p class="text-2xl font-extrabold text-gold-300">+2,400 یاریکەر</p>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-felt-700 flex items-center justify-center text-gold-400 text-xl font-black">
+                8
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-center">
+              <div class="rounded-2xl bg-felt-950/70 p-4 border gold-border">
+                <div class="text-xl font-extrabold text-white">100%</div>
+                <div class="text-xs text-emerald-200/75 mt-1">ڕەسمی و پارێزراو</div>
+              </div>
+              <div class="rounded-2xl bg-felt-950/70 p-4 border gold-border">
+                <div class="text-xl font-extrabold text-gold-400">24/7</div>
+                <div class="text-xs text-emerald-200/75 mt-1">پشتگیری کڕیاران</div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-emerald-950/60 border border-emerald-500/25 p-4 text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+              تێبینی: هەموو خزمەتگوزارییەکانی Home Santar پشت بە لێهاتوویی، ڕاهێنانی ڕاستەقینە، و کەلوپەلی ڕەسەن دەبەستن؛ هیچ جۆرە هاک یان دەستکارییەکی نایاسایی پێشکەش ناکرێت.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition Grid -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl border gold-border p-7 space-y-3 hover:border-gold-400/60 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center font-extrabold text-lg">⚡</div>
+          <h2 class="text-xl font-bold text-white">خێرایی و کوالێتی</h2>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            گەیاندنی خێرای کۆرسە دیجیتاڵییەکان و پاکێجەکان بە کوالێتی بەرز و ڕێکخستنی پڕۆفیشناڵ.
+          </p>
+        </div>
+        <div class="glass-card rounded-3xl border gold-border p-7 space-y-3 hover:border-gold-400/60 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center font-extrabold text-lg">🛡️</div>
+          <h2 class="text-xl font-bold text-white">متمانە و ڕەسمییەت</h2>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            پاراستنی تەواوی هەژمار و زانیارییەکانت؛ کارکردن بە شێوەی یاسایی و دوور لە فێڵ و ساختەکاری.
+          </p>
+        </div>
+        <div class="glass-card rounded-3xl border gold-border p-7 space-y-3 hover:border-gold-400/60 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center font-extrabold text-lg">🎯</div>
+          <h2 class="text-xl font-bold text-white">ڕاهێنانی پراکتیکی</h2>
+          <p class="text-sm text-emerald-100/80 leading-relaxed">
+            فێربوونی کۆنترۆڵی تۆپی سپی، گۆشە وردەکان، و ستراتیجی بردنەوە بە شێوەیەکی زانستی و بەردەوام.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Courses & Gear -->
+    <section id="catalog" class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">کۆگا و کۆرسەکان</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">پاکێج و بەرهەمە هەڵبژێردراوەکان</h2>
+          </div>
+
+          <!-- Filter Tabs & Currency Toggle -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-2xl bg-felt-900 p-1 border gold-border" role="tablist">
+              <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-felt-950 cursor-pointer">هەمووی</button>
+              <button type="button" data-filter="course" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:text-gold-300 cursor-pointer">کۆرس</button>
+              <button type="button" data-filter="gear" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:text-gold-300 cursor-pointer">کەلوپەل</button>
+              <button type="button" data-filter="membership" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:text-gold-300 cursor-pointer">ئەندامێتی</button>
+            </div>
+            <button id="currencyToggle" type="button" class="px-3.5 py-2.5 rounded-2xl bg-felt-800 border gold-border text-xs sm:text-sm font-bold text-gold-300 hover:bg-felt-700 transition cursor-pointer">
+              دراو: <span id="currencyLabel">IQD</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="productsGrid" class="grid md:grid-cols-3 gap-6">
+          <!-- Product 1 -->
+          <article data-category="course" class="product-card glass-card rounded-3xl border gold-border p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-gold-400/15 text-gold-300 text-xs font-bold">کۆرسی فێرکاری</span>
+                <span class="text-xs text-emerald-200/70">12 وانەی ڤیدیۆیی</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">کۆرسی گۆشە و لێدان</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                فێربوونی حیسابکردنی گۆشەکان، سوڕانەوەی تۆپ (Spin)، هێزی لێدان، و ڕێکخستنی پوزیشنی داهاتوو بە شێوەی پراکتیکی.
+              </p>
+            </div>
+            <div class="pt-4 border-t gold-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-emerald-200/70">نرخ</div>
+                <div class="price-display text-lg font-extrabold text-gold-300" data-iqd="35000" data-usd="25">35,000 د.ع</div>
+              </div>
+              <button type="button" onclick="addToCart('کۆرسی گۆشە و لێدان', 35000, 25)" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-felt-950 text-sm font-extrabold transition cursor-pointer">
+                زیادکردن بۆ سەبەتە
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article data-category="gear" class="product-card glass-card rounded-3xl border gold-border p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold">کەلوپەلی بلیارد</span>
+                <span class="text-xs text-emerald-200/70">گەرەنتی کوالێتی</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">پاکێجی کەلوپەلی بلیارد</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                دەستکێشی دژە-خلیسک، تەباشیری ڕەسەن، پارێزەری سەرچۆب، و جانتای هەڵگرتن بۆ یاریکەرانی مۆبایل و مێزی بلیارد.
+              </p>
+            </div>
+            <div class="pt-4 border-t gold-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-emerald-200/70">نرخ</div>
+                <div class="price-display text-lg font-extrabold text-gold-300" data-iqd="50000" data-usd="35">50,000 د.ع</div>
+              </div>
+              <button type="button" onclick="addToCart('پاکێجی کەلوپەلی بلیارد', 50000, 35)" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-felt-950 text-sm font-extrabold transition cursor-pointer">
+                زیادکردن بۆ سەبەتە
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article data-category="membership" class="product-card glass-card rounded-3xl border gold-border p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold">VIP ئەندامێتی</span>
+                <span class="text-xs text-emerald-200/70">مانگانە</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">ئەندامێتی پاڵەوانێتی</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                بەشداری بێبەرامبەر لە خولە هەفتانەکان، شیکردنەوەی یاری لەگەڵ ڕاهێنەر، و باجی تایبەت لە کۆمەڵگەی Home Santar.
+              </p>
+            </div>
+            <div class="pt-4 border-t gold-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-emerald-200/70">نرخ</div>
+                <div class="price-display text-lg font-extrabold text-gold-300" data-iqd="20000" data-usd="15">20,000 د.ع</div>
+              </div>
+              <button type="button" onclick="addToCart('ئەندامێتی پاڵەوانێتی', 20000, 15)" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-felt-950 text-sm font-extrabold transition cursor-pointer">
+                زیادکردن بۆ سەبەتە
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article data-category="gear" class="product-card glass-card rounded-3xl border gold-border p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold">ئیکسسواراتی مۆبایل</span>
+                <span class="text-xs text-emerald-200/70">گەیمینگ</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">فینگەر سڵیڤ و فانی ساردکەرەوە</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                بۆ کۆنترۆڵی خێرا و بێ-خلیسک لە یارییەکانی مۆبایل لەگەڵ ساردکەرەوەی بێدەنگ بۆ یارییە درێژەکان.
+              </p>
+            </div>
+            <div class="pt-4 border-t gold-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-emerald-200/70">نرخ</div>
+                <div class="price-display text-lg font-extrabold text-gold-300" data-iqd="25000" data-usd="18">25,000 د.ع</div>
+              </div>
+              <button type="button" onclick="addToCart('فینگەر سڵیڤ و فانی ساردکەرەوە', 25000, 18)" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-felt-950 text-sm font-extrabold transition cursor-pointer">
+                زیادکردن بۆ سەبەتە
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article data-category="membership" class="product-card glass-card rounded-3xl border gold-border p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-gold-400/15 text-gold-300 text-xs font-bold">بلیتـی پاڵەوانێتی</span>
+                <span class="text-xs text-emerald-200/70">8-Ball</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">بلیتـی خولی هەفتانەی بلیارد</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                تۆمارکردنی فەرمی بۆ بەشداری لە خولی هەفتانەی Home Santar لەگەڵ داوەریی ڕوون و خشتەی یاری.
+              </p>
+            </div>
+            <div class="pt-4 border-t gold-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-emerald-200/70">نرخ</div>
+                <div class="price-display text-lg font-extrabold text-gold-300" data-iqd="15000" data-usd="11">15,000 د.ع</div>
+              </div>
+              <button type="button" onclick="addToCart('بلیتـی خولی هەفتانەی بلیارد', 15000, 11)" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-felt-950 text-sm font-extrabold transition cursor-pointer">
+                زیادکردن بۆ سەبەتە
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article data-category="course" class="product-card glass-card rounded-3xl border gold-border p-6 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold">ڕاهێنانی تایبەت</span>
+                <span class="text-xs text-emerald-200/70">60 خولەک</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">دانیشتنی شیکردنەوەی یاری (1-on-1)</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                پێداچوونەوە بە هەڵەکانی لێدان، هەڵبژاردنی گۆشە، و پلانی کۆتاییهێنان بە یاری لەگەڵ ڕاهێنەر.
+              </p>
+            </div>
+            <div class="pt-4 border-t gold-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-emerald-200/70">نرخ</div>
+                <div class="price-display text-lg font-extrabold text-gold-300" data-iqd="30000" data-usd="22">30,000 د.ع</div>
+              </div>
+              <button type="button" onclick="addToCart('دانیشتنی شیکردنەوەی یاری (1-on-1)', 30000, 22)" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-felt-950 text-sm font-extrabold transition cursor-pointer">
+                زیادکردن بۆ سەبەتە
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tournaments & Coaching -->
+    <section id="tournaments" class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto glass-card rounded-3xl border gold-border p-7 sm:p-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">پاڵەوانێتی و ڕاهێنان</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">خولەکانی هۆم سەنتەر بۆ یاریکەران</h2>
+            <p class="text-emerald-100/85 leading-relaxed">
+              هەموو هەفتەیەک پاڵەوانێتی دۆستانە و ڕکابەری ڕێکدەخەین بە یاسای ڕوون و داوەریی دادپەروەر. ناوت تۆمار بکە بۆ وەرگرتنی خشتەی یاری و کۆدی ژوور.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2 text-xs sm:text-sm">
+              <span class="px-3.5 py-2 rounded-xl bg-felt-950/80 border gold-border text-emerald-100">🎱 8-Ball ڕکابەری</span>
+              <span class="px-3.5 py-2 rounded-xl bg-felt-950/80 border gold-border text-emerald-100">🏆 خەڵاتی ڕەسمی و باج</span>
+              <span class="px-3.5 py-2 rounded-xl bg-felt-950/80 border gold-border text-emerald-100">📋 شیکردنەوەی یاری</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <button type="button" onclick="openTournamentModal('پاڵەوانێتی هەفتانەی 8-Ball')" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 text-felt-950 font-extrabold text-sm sm:text-base hover:from-gold-300 hover:to-gold-400 transition cursor-pointer">
+              ناونووسین لە پاڵەوانێتی هەفتانە
+            </button>
+            <button type="button" onclick="openTournamentModal('دانیشتنی ڕاهێنانی تایبەت (1-on-1)')" class="w-full py-4 px-5 rounded-2xl bg-felt-900 border gold-border text-gold-300 font-bold text-sm sm:text-base hover:bg-felt-800 transition cursor-pointer">
+              داواکردنی ڕاهێنانی تایبەت
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & About -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto space-y-10">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <div class="glass-card rounded-3xl border gold-border p-7 space-y-4">
+            <span class="text-xs font-bold text-gold-400">دەربارەی Home Santar</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">متمانە و بەردەوامیی ڕاستەقینە</h2>
+            <p class="text-sm sm:text-base text-emerald-100/85 leading-relaxed">
+              <strong>هۆم سەنتەر</strong> بە ئامانجی کۆکردنەوەی یاریکەرانی بلیارد لە ژینگەیەکی ڕەسمی و پیشەیی دامەزراوە. لەبری ڕێگا کورت و مەترسیدارەکان، ئێمە جەخت لەسەر پەرەپێدانی توانای یاریکەر، کەلوپەلی باوەڕپێکراو، و کۆمەڵگەیەکی پاک دەکەینەوە.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="glass-card rounded-2xl border gold-border p-5">
+              <p class="text-sm text-emerald-100/90">«دوای کۆرسی گۆشە و لێدان لە Home Santar کۆنترۆڵی تۆپی سپیم زۆر باشتر بوو و لە پاڵەوانێتییەکەدا گەیشتمە قۆناغی کۆتایی.»</p>
+              <div class="text-xs text-gold-300 font-bold mt-2">— ئاراس محەمەد • سلێمانی</div>
+            </div>
+            <div class="glass-card rounded-2xl border gold-border p-5">
+              <p class="text-sm text-emerald-100/90">«پاکێجی کەلوپەلەکە کوالێتی زۆر باش بوو و مامەڵەی تیمەکە خێرا و ڕێک بوو.»</p>
+              <div class="text-xs text-gold-300 font-bold mt-2">— سارا کەریم • هەولێر</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-felt-950 border-t gold-border py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-3">
+        <div class="text-xl font-extrabold text-gold-300">Home Santar</div>
+        <p class="text-emerald-100/75 leading-relaxed">
+          پلاتفۆرمی ڕەسمی کۆرس، کەلوپەل، و پاڵەوانێتییەکانی بلیارد و گەیمینگ.
+        </p>
+      </div>
+      <div class="space-y-2">
+        <div class="font-bold text-white">پەیوەندی و پشتگیری</div>
+        <p class="text-emerald-100/75">واتسئاپ: <span id="footerWhatsapp" class="text-gold-300" dir="ltr">+964 770 000 0000</span></p>
+        <p class="text-emerald-100/75">FIB (First Iraqi Bank): <span id="footerFibHolder" class="text-gold-300">Home Santar</span></p>
+      </div>
+      <div class="space-y-2">
+        <div class="font-bold text-white">مەرج و یاسا</div>
+        <p class="text-emerald-100/75 leading-relaxed">
+          هەموو داواکارییەکان بەپێی مەرجەکانی گەڕاندنەوە و پاراستنی تایبەتمەندی جێبەجێ دەکرێن.
+        </p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-emerald-900/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/60">
+      <span>© <span id="year"></span> Home Santar (هۆم سەنتەر). هەموو مافێک پارێزراوە.</span>
+      <span>خزمەتگوزاریی یاسایی و ڕەسمی</span>
+    </div>
+  </footer>
+
+  <!-- Cart / Checkout Modal -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-felt-900 border gold-border rounded-3xl max-w-xl w-full p-6 space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b gold-border pb-3">
+        <h3 class="text-lg font-bold text-gold-300">سەبەتە و داواکاری (Home Santar)</h3>
+        <button type="button" onclick="closeCartModal()" class="text-emerald-200 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="cartItems" class="space-y-3 max-h-60 overflow-y-auto text-sm">
+        <p class="text-emerald-200/70 text-center py-6">سەبەتەکەت بەتاڵە.</p>
+      </div>
+      <div class="border-t gold-border pt-4 flex items-center justify-between font-bold">
+        <span>کۆی گشتی:</span>
+        <span id="cartTotal" class="text-gold-300 text-lg">0 د.ع</span>
+      </div>
+      <form id="cartCheckoutForm" class="space-y-3">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input id="orderName" type="text" required placeholder="ناوی سیانی" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-sm text-white focus:outline-none focus:border-gold-400" />
+          <input id="orderPhone" type="tel" required placeholder="ژمارەی مۆبایل / واتسئاپ" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-sm text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <input id="orderAddress" type="text" required placeholder="شار و ناونیشان (بۆ نموونە: سلێمانی - بەختیاری)" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-sm text-white focus:outline-none focus:border-gold-400" />
+
+        <div class="space-y-1.5">
+          <label for="orderPaymentMethod" class="block text-xs font-bold text-emerald-100">شێوازی پارەدان</label>
+          <select id="orderPaymentMethod" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-sm text-white focus:outline-none focus:border-gold-400">
+            <option value="COD">کاش لەکاتی گەیاندن (COD)</option>
+            <option value="FIB">حەواڵەی بانکی FIB (First Iraqi Bank)</option>
+          </select>
+        </div>
+
+        <!-- Dedicated FIB Payment Info Box -->
+        <div id="fibInfoBox" class="hidden rounded-2xl bg-felt-950/90 border border-gold-400/40 p-4 space-y-3 text-xs sm:text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-gold-300">زانیاری حەواڵەی FIB (First Iraqi Bank)</div>
+              <div id="fibHolderDisplay" class="text-emerald-100/80 text-xs">ناوی خاوەن هەژمار: Home Santar</div>
+            </div>
+            <button type="button" id="copyFibBtn" class="px-3 py-1.5 rounded-xl bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/50 text-gold-300 text-xs font-bold cursor-pointer">
+              کۆپیکردنی IBAN
+            </button>
+          </div>
+          <div class="rounded-xl bg-felt-900 border gold-border px-3 py-2 font-mono text-xs text-white break-all" dir="ltr" id="fibIbanDisplay">
+            IQ00FIBR000000000000000
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs text-emerald-100/85">
+            <div class="rounded-xl bg-felt-900/80 border gold-border p-2.5">
+              <div class="text-emerald-200/70">کۆدی ئاماژە (Reference)</div>
+              <div id="fibRefDisplay" class="font-mono font-bold text-gold-300 mt-0.5">HS-ORDER</div>
+            </div>
+            <div class="rounded-xl bg-felt-900/80 border gold-border p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-emerald-200/70">QR / سکان</div>
+                <div class="text-white font-semibold mt-0.5">لە ئەپی FIB بیسکانە</div>
+              </div>
+              <svg class="w-10 h-10 text-gold-300 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm4 0h2v4h-2v-4zm-4 4h2v2h-2v-2zm4 2h2v2h-2v-2z" />
+              </svg>
+            </div>
+          </div>
+          <p class="text-xs text-emerald-200/85 leading-relaxed">
+            دوای حەواڵەکردن بە دیناری عێراقی (IQD)، وێنەی سکرینشۆتی پارەدان لە واتسئاپ بنێرە بۆ پشتڕاستکردنەوەی داواکارییەکەت.
+          </p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-felt-950 font-extrabold text-sm hover:from-gold-300 hover:to-gold-400 transition cursor-pointer">
+          ناردنی داواکاری لە واتسئاپ
+        </button>
+      </form>
+      <div id="cartMessage" class="hidden rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-xs sm:text-sm p-3 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- Merchant Settings Modal (WhatsApp & FIB) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-felt-900 border gold-border rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b gold-border pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-gold-300">ڕێکخستنی بازرگان (Home Santar)</h3>
+          <p class="text-xs text-emerald-200/75">ژمارەی واتسئاپ و زانیارییەکانی FIB پاشەکەوت بکە</p>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="text-emerald-200 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="settingsForm" class="space-y-3 text-sm">
+        <div>
+          <label for="settingWhatsapp" class="block text-xs font-bold text-emerald-100 mb-1">ژمارەی واتسئاپ (بە کۆدی وڵات)</label>
+          <input id="settingWhatsapp" type="tel" required dir="ltr" placeholder="9647700000000" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label for="settingFibHolder" class="block text-xs font-bold text-emerald-100 mb-1">ناوی خاوەن هەژماری FIB</label>
+          <input id="settingFibHolder" type="text" required placeholder="Home Santar" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label for="settingFibIban" class="block text-xs font-bold text-emerald-100 mb-1">ژمارەی هەژمار / IBAN ی FIB</label>
+          <input id="settingFibIban" type="text" required dir="ltr" placeholder="IQ00FIBR000000000000000" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-white font-mono focus:outline-none focus:border-gold-400" />
+        </div>
+        <div>
+          <label for="settingFibNote" class="block text-xs font-bold text-emerald-100 mb-1">تێبینی حەواڵە (ئارەزوومەندانە)</label>
+          <input id="settingFibNote" type="text" placeholder="تکایە ناوی سیانی و کۆدی داواکاری بنووسە" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-white focus:outline-none focus:border-gold-400" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-felt-950 font-extrabold hover:from-gold-300 hover:to-gold-400 transition cursor-pointer">
+          پاشەکەوتکردنی ڕێکخستنەکان
+        </button>
+      </form>
+      <div id="settingsMessage" class="hidden rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-xs sm:text-sm p-3"></div>
+    </div>
+  </div>
+
+  <!-- Tournament Registration Modal -->
+  <div id="tournamentModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-felt-900 border gold-border rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b gold-border pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-gold-300">ناونووسین لە پاڵەوانێتی</h3>
+          <p id="tournamentSubtitle" class="text-xs text-emerald-200/80"></p>
+        </div>
+        <button type="button" onclick="closeTournamentModal()" class="text-emerald-200 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="tournamentForm" class="space-y-3">
+        <input id="tourneyName" type="text" required placeholder="ناوی یاریکەر" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-sm text-white focus:outline-none focus:border-gold-400" />
+        <input id="tourneyNick" type="text" required placeholder="ناوی ناو یاری (Nickname)" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-sm text-white focus:outline-none focus:border-gold-400" />
+        <input id="tourneyPhone" type="tel" required placeholder="ژمارەی واتسئاپ" class="w-full px-4 py-2.5 rounded-xl bg-felt-950 border gold-border text-sm text-white focus:outline-none focus:border-gold-400" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 text-felt-950 font-extrabold text-sm hover:from-gold-300 hover:to-gold-400 transition cursor-pointer">
+          ناردنی ناونووسین لە واتسئاپ
+        </button>
+      </form>
+      <div id="tournamentMessage" class="hidden rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-xs sm:text-sm p-3 space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+    // Set current year safely
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // State (Default currency is IQD)
+    let currency = 'IQD';
+    let cart = [];
+
+    const DEFAULT_SETTINGS = {
+      whatsapp: '9647700000000',
+      fibHolder: 'Home Santar',
+      fibIban: 'IQ00FIBR000000000000000',
+      fibNote: 'تکایە سکرینشۆتی حەواڵەی FIB لە واتسئاپ بنێرە'
+    };
+
+    let merchantSettings = { ...DEFAULT_SETTINGS };
+    try {
+      const saved = localStorage.getItem('homeSantarSettings');
+      if (saved) {
+        merchantSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+      }
+    } catch (err) {
+      merchantSettings = { ...DEFAULT_SETTINGS };
+    }
+
+    function sanitizePhone(phone) {
+      return String(phone || '').replace(/[^\d]/g, '') || DEFAULT_SETTINGS.whatsapp;
+    }
+
+    function syncSettingsUI() {
+      const cleanPhone = sanitizePhone(merchantSettings.whatsapp);
+      document.getElementById('footerWhatsapp').textContent = `+${cleanPhone}`;
+      document.getElementById('footerFibHolder').textContent = merchantSettings.fibHolder || DEFAULT_SETTINGS.fibHolder;
+      document.getElementById('fibHolderDisplay').textContent = `ناوی خاوەن هەژمار: ${merchantSettings.fibHolder || DEFAULT_SETTINGS.fibHolder}`;
+      document.getElementById('fibIbanDisplay').textContent = merchantSettings.fibIban || DEFAULT_SETTINGS.fibIban;
+
+      document.getElementById('settingWhatsapp').value = cleanPhone;
+      document.getElementById('settingFibHolder').value = merchantSettings.fibHolder || '';
+      document.getElementById('settingFibIban').value = merchantSettings.fibIban || '';
+      document.getElementById('settingFibNote').value = merchantSettings.fibNote || '';
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Category filter tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          b.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 hover:text-gold-300 cursor-pointer';
+        });
+        btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-felt-950 cursor-pointer';
+
+        productCards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Currency toggle (IQD default / USD optional)
+    const currencyToggle = document.getElementById('currencyToggle');
+    const currencyLabel = document.getElementById('currencyLabel');
+    const headerCurrencyBtn = document.getElementById('headerCurrencyBtn');
+    const headerCurrencyLabel = document.getElementById('headerCurrencyLabel');
+
+    function updatePrices() {
+      currencyLabel.textContent = currency;
+      headerCurrencyLabel.textContent = currency;
+      document.querySelectorAll('.price-display').forEach((el) => {
+        const iqd = Number(el.dataset.iqd);
+        const usd = Number(el.dataset.usd);
+        el.textContent = currency === 'IQD'
+          ? `${iqd.toLocaleString('en-US')} د.ع`
+          : `$${usd}`;
+      });
+      renderCart();
+    }
+
+    function toggleCurrency() {
+      currency = currency === 'IQD' ? 'USD' : 'IQD';
+      updatePrices();
+    }
+
+    currencyToggle.addEventListener('click', toggleCurrency);
+    headerCurrencyBtn.addEventListener('click', toggleCurrency);
+
+    // Cart logic with quantity adjustments
+    function addToCart(name, iqd, usd) {
+      const existing = cart.find((item) => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, iqd, usd, qty: 1 });
+      }
+      renderCart();
+      openCartModal();
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const countEl = document.getElementById('cartCount');
+      const itemsEl = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.textContent = totalQty;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p class="text-emerald-200/70 text-center py-6">سەبەتەکەت بەتاڵە.</p>';
+        totalEl.textContent = currency === 'IQD' ? '0 د.ع' : '$0';
+        return;
+      }
+
+      let totalIqd = 0;
+      let totalUsd = 0;
+
+      itemsEl.innerHTML = cart.map((item, idx) => {
+        totalIqd += item.iqd * item.qty;
+        totalUsd += item.usd * item.qty;
+        const unitText = currency === 'IQD'
+          ? `${(item.iqd * item.qty).toLocaleString('en-US')} د.ع`
+          : `$${item.usd * item.qty}`;
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-2xl bg-felt-950/80 border gold-border p-3">
+            <div class="min-w-0">
+              <div class="font-bold text-white truncate">${item.name}</div>
+              <div class="text-xs text-emerald-200/75">${unitText}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-felt-800 border gold-border text-gold-300 font-bold cursor-pointer">-</button>
+              <span class="min-w-[24px] text-center text-xs font-extrabold text-white">${item.qty}</span>
+              <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-felt-800 border gold-border text-gold-300 font-bold cursor-pointer">+</button>
+              <button type="button" onclick="removeFromCart(${idx})" class="mr-1 text-xs text-rose-300 hover:text-rose-200 font-bold cursor-pointer">سڕینەوە</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = currency === 'IQD'
+        ? `${totalIqd.toLocaleString('en-US')} د.ع`
+        : `$${totalUsd}`;
+    }
+
+    // Payment method toggle (COD / FIB)
+    const orderPaymentMethod = document.getElementById('orderPaymentMethod');
+    const fibInfoBox = document.getElementById('fibInfoBox');
+    orderPaymentMethod.addEventListener('change', () => {
+      fibInfoBox.classList.toggle('hidden', orderPaymentMethod.value !== 'FIB');
+    });
+
+    // One-click copy for FIB IBAN
+    document.getElementById('copyFibBtn').addEventListener('click', () => {
+      const iban = merchantSettings.fibIban || DEFAULT_SETTINGS.fibIban;
+      const tempInput = document.createElement('input');
+      tempInput.value = iban;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('copyFibBtn').textContent = 'کۆپی کرا ✓';
+      } catch (err) {
+        document.getElementById('copyFibBtn').textContent = 'کۆپی نەکرا';
+      }
+      document.body.removeChild(tempInput);
+      setTimeout(() => {
+        document.getElementById('copyFibBtn').textContent = 'کۆپیکردنی IBAN';
+      }, 2000);
+    });
+
+    // Modals
+    const cartModal = document.getElementById('cartModal');
+    const tournamentModal = document.getElementById('tournamentModal');
+    const settingsModal = document.getElementById('settingsModal');
+
+    document.getElementById('openCartBtn').addEventListener('click', openCartModal);
+    function openCartModal() {
+      document.getElementById('cartMessage').classList.add('hidden');
+      const refCode = `HS-${Math.floor(100000 + Math.random() * 900000)}`;
+      document.getElementById('fibRefDisplay').textContent = refCode;
+      fibInfoBox.classList.toggle('hidden', orderPaymentMethod.value !== 'FIB');
+      cartModal.classList.remove('hidden');
+    }
+    function closeCartModal() {
+      cartModal.classList.add('hidden');
+    }
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      syncSettingsUI();
+      document.getElementById('settingsMessage').classList.add('hidden');
+      settingsModal.classList.remove('hidden');
+    });
+    function closeSettingsModal() {
+      settingsModal.classList.add('hidden');
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      merchantSettings = {
+        whatsapp: sanitizePhone(document.getElementById('settingWhatsapp').value),
+        fibHolder: document.getElementById('settingFibHolder').value.trim() || DEFAULT_SETTINGS.fibHolder,
+        fibIban: document.getElementById('settingFibIban').value.trim() || DEFAULT_SETTINGS.fibIban,
+        fibNote: document.getElementById('settingFibNote').value.trim() || DEFAULT_SETTINGS.fibNote
+      };
+      try {
+        localStorage.setItem('homeSantarSettings', JSON.stringify(merchantSettings));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+      syncSettingsUI();
+      const msg = document.getElementById('settingsMessage');
+      msg.textContent = 'ڕێکخستنەکانی واتسئاپ و FIB بە سەرکەوتوویی پاشەکەوت کران.';
+      msg.classList.remove('hidden');
+    });
+
+    function openTournamentModal(title) {
+      document.getElementById('tournamentSubtitle').textContent = title;
+      document.getElementById('tournamentMessage').classList.add('hidden');
+      tournamentModal.classList.remove('hidden');
+    }
+    function closeTournamentModal() {
+      tournamentModal.classList.add('hidden');
+    }
+
+    function buildWhatsAppUrl(text) {
+      const phone = sanitizePhone(merchantSettings.whatsapp);
+      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    // Order form -> WhatsApp wa.me generator
+    document.getElementById('cartCheckoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('cartMessage');
+      if (cart.length === 0) {
+        msg.textContent = 'تکایە لانی کەم یەک بەرهەم زیاد بکە بۆ سەبەتە.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      const name = document.getElementById('orderName').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const address = document.getElementById('orderAddress').value.trim();
+      const payment = orderPaymentMethod.value;
+      const refCode = document.getElementById('fibRefDisplay').textContent;
+
+      let totalIqd = 0;
+      let totalUsd = 0;
+      const lines = cart.map((item) => {
+        totalIqd += item.iqd * item.qty;
+        totalUsd += item.usd * item.qty;
+        return `- ${item.name} × ${item.qty} (${(item.iqd * item.qty).toLocaleString('en-US')} IQD)`;
+      });
+
+      const paymentText = payment === 'FIB'
+        ? `حەواڵەی بانکی FIB (First Iraqi Bank)\nخاوەن هەژمار: ${merchantSettings.fibHolder}\nIBAN: ${merchantSettings.fibIban}\nکۆدی ئاماژە: ${refCode}\nتێبینی: ${merchantSettings.fibNote}`
+        : 'کاش لەکاتی گەیاندن (COD)';
+
+      const waMessage = [
+        'داواکاری نوێ — Home Santar (هۆم سەنتەر)',
+        `کۆدی داواکاری: ${refCode}`,
+        `ناو: ${name}`,
+        `مۆبایل: ${phone}`,
+        `ناونیشان: ${address}`,
+        'بەرهەمەکان:',
+        ...lines,
+        `کۆی گشتی: ${totalIqd.toLocaleString('en-US')} IQD (~$${totalUsd})`,
+        `شێوازی پارەدان: ${paymentText}`
+      ].join('\n');
+
+      const waUrl = buildWhatsAppUrl(waMessage);
+
+      msg.innerHTML = `
+        <div>داواکارییەکەت ئامادە کرا! ئەگەر واتسئاپ خۆبەخۆ نەکرایەوە، کلیک لێرە بکە:</div>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 px-4 py-2 rounded-xl bg-gold-400 text-felt-950 font-extrabold">کردنەوەی واتسئاپ (wa.me)</a>
+      `;
+      msg.classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      cart = [];
+      renderCart();
+      e.target.reset();
+    });
+
+    // Tournament registration -> WhatsApp wa.me generator
+    document.getElementById('tournamentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('tournamentSubtitle').textContent;
+      const name = document.getElementById('tourneyName').value.trim();
+      const nick = document.getElementById('tourneyNick').value.trim();
+      const phone = document.getElementById('tourneyPhone').value.trim();
+
+      const waMessage = [
+        'ناونووسین لە پاڵەوانێتی — Home Santar',
+        `خول: ${title}`,
+        `ناوی یاریکەر: ${name}`,
+        `ناوی ناو یاری: ${nick}`,
+        `واتسئاپ: ${phone}`
+      ].join('\n');
+
+      const waUrl = buildWhatsAppUrl(waMessage);
+      const msg = document.getElementById('tournamentMessage');
+      msg.innerHTML = `
+        <div>فۆرمی ناونووسین ئامادە کرا بۆ واتسئاپ:</div>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 px-4 py-2 rounded-xl bg-gold-400 text-felt-950 font-extrabold">ناردن لە واتسئاپ (wa.me)</a>
+      `;
+      msg.classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      e.target.reset();
+    });
+
+    syncSettingsUI();
+    updatePrices();
+  </script>
+</body>
+</html>
